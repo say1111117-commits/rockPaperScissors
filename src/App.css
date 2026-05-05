@@ -1,0 +1,209 @@
+
+/* 1. global Setup */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', 'Trebuchet MS', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #0f172a; 
+  color: white;
+  overflow-x: hidden;
+}
+
+/* 2. main container*/
+#mainContainer {
+  background-image: url('./assets/images/mainBg.png');
+  background-size: cover;
+  background-position: center;
+  
+  /* glassmorphism magic */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem; /* 24px */
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 31.25rem; /* 500px */
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3. header styling */
+#headSection {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+#headSection h1 {
+  font-size: 1.25rem;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+  opacity: 0.8;
+  font-weight: 300;
+}
+
+/* 4. result score section */
+#resultScore {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+#resultScore p {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* score/ result */
+.win-text {
+  color: #4ade80;
+  text-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
+  font-weight: 800;
+}
+
+.loss-text {
+  color: #f43f5e; 
+  text-shadow: 0 0 10px rgba(244, 63, 94, 0.4);
+  font-weight: 800;
+}
+
+.tie-text {
+  color: #94a3b8;
+  font-weight: 800;
+}
+
+/* 5. move display area */
+#displayMoves {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem 0;
+  position: relative;
+}
+
+.innerMove {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1.125rem;
+  height: 11.25rem; /* 180px */
+  width: 10rem;    /* 160px */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.moveLabel {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  color: white;
+  letter-spacing: 1px;
+  opacity: 0.5;
+  margin-bottom: 0.75rem;
+}
+
+.innerMove img {
+  height: 6rem;
+  width: 6rem;
+  object-fit: contain;
+  /*  floating aura sa imgs */
+  filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.3));
+}
+
+/* 6. autoplay status badge */
+.autoplay-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #0f172a;
+  color: #4ade80;
+  padding: 0.5rem 1.25rem;
+  border-radius: 2rem;
+  border: 1px solid #4ade80;
+  font-weight: 900;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  z-index: 10;
+  box-shadow: 0 0 25px rgba(74, 222, 128, 0.25);
+  animation: pulse 2s infinite;
+}
+
+/* eto yung parang tumitibok na design ng autoplay */
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* 7. buttons controls/ moves */
+#moveBtns, #resetAuto {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+}
+
+#moveBtns button, #resetAuto button {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+#moveBtns button {
+  height: 3.75rem; /* 60px */
+  width: 5.3rem;   /* 85px */
+  font-size: 0.7rem;
+  line-height: 1.2;
+}
+
+#moveBtns button:hover {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: #6366f1;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+}
+
+#resetAuto button {
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+#resetAuto button:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 8. pressed active */
+button.pressed {
+  background: #6366f1 !important;
+  border-color: #818cf8 !important;
+  color: white !important;
+  transform: translateY(2px) scale(0.95) !important;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+}
